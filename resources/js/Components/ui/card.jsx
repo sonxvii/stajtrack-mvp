@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cn } from "cn"
-import { Circle } from "lucide-react";
+import { Circle, EllipsisVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 
 function Card({
@@ -13,7 +14,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col",
+        "group/card flex flex-col w-98.5",
         "rounded-md border ring-1 ring-foreground/10",
       )}
       {...props}
@@ -53,25 +54,24 @@ function CardTitle({
   )
 }
 
-function CardDescription({
-  className,
-  children,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="card-description"
-      className={cn("sans-md  flex items-center gap-2", className)}
-      {...props}
-    >
-      <span>{children}</span>
-      <Circle className="size-1.5 shrink-0 fill-emerald-500 text-emerald-500 animate-pulse" />
-    </div>
-  )
+function CardDescription({ className, children, ...props }) {
+    return (
+        <div
+            data-slot="card-description"
+            className={cn(
+                "sans-md flex items-center gap-2 text-sky-700",
+                className,
+            )}
+            {...props}
+        >
+            <span>{children}</span>{" "}
+        </div>
+    );
 }
 
 function CardAction({
   className,
+  children,
   ...props
 }) {
   return (
@@ -82,9 +82,14 @@ function CardAction({
         className
       )}
       {...props}
-    />
+    >
+      <Button variant="outline" size="icon-sm">
+        <EllipsisVertical className="stroke-[1.8px]"/>
+      </Button>
+    </div>
   )
 }
+
 
 function CardContent({
   className,
@@ -93,7 +98,7 @@ function CardContent({
   return (
     <div
       data-slot="card-content"
-      className={cn("bg-foreground px-3 py-3", className)}
+      className={cn("flex flex-col gap-3 px-3 py-3", className)}
       {...props}
     />
   )

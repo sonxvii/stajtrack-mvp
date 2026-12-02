@@ -7,7 +7,9 @@ import {
     MailOpen,
     ChevronRight,
     Search,
-    FunnelX
+    FunnelX,
+    CircleCheck,
+    ChevronsDownUp,
 } from "lucide-react";
 
 import { columns } from "@/components/ui/data-table/columns";
@@ -19,6 +21,7 @@ import {
     CardDescription,
     CardHeader,
     CardTitle,
+    CardFooter
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -119,11 +122,23 @@ export default function Catalog({ internships = mockData }) {
 
     return (
         <div className="mx-auto py-10 px-3">
-            <div className="flex flex-row gap-4 mb-4 max-w-sm">
-                <ButtonGroup className="border-b " orientation="horizontal">
-                    <Input placeholder="Поиск" className="border-0 min-w-72" />
-                    <Button variant="ghost" size="xs" aria-label="Search">
-                        <Search className="stroke-[1.8px]"/>
+            <div className="flex flex-row gap-3 mb-4 max-w-sm">
+                <ButtonGroup
+                    className="flex items-center border rounded-md bg-background"
+                    orientation="horizontal"
+                >
+                    <Input
+                        placeholder="Поиск"
+                        className="border-0 min-w-72 shadow-none"
+                    />
+                    <Button
+                        type="submit"
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label="Search"
+                        className="shrink-0 bg-foreground"
+                    >
+                        <Search className="h-4 w-4 " />
                     </Button>
                 </ButtonGroup>
 
@@ -169,22 +184,19 @@ export default function Catalog({ internships = mockData }) {
                 >
                     <ToggleGroupItem
                         value="office"
-                        size="lg"
-                        className="text-secondary bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
+                        className="text-secondary h-10 bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
                     >
                         Офис
                     </ToggleGroupItem>
                     <ToggleGroupItem
                         value="hybrid"
-                        size="lg"
-                        className="text-secondary bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
+                        className="text-secondary h-10 bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
                     >
                         Гибрид
                     </ToggleGroupItem>
                     <ToggleGroupItem
                         value="online"
-                        size="lg"
-                        className="text-secondary bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
+                        className="text-secondary h-10 bg-foreground hover:text-primary data-[state=on]:bg-foreground data-pressed:text-primary data-pressed:bg-background active:not-aria-[haspopup]:translate-y-px"
                     >
                         Онлайн
                     </ToggleGroupItem>
@@ -197,19 +209,27 @@ export default function Catalog({ internships = mockData }) {
                     value={selectedHours}
                     onValueChange={(value) => setSelectedHours(value)}
                 >
-                    <ToggleGroupItem value="20-hours" size="lg">
+                    <ToggleGroupItem value="20-hours" className="h-10 p-3">
                         20
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="30-hours" size="lg">
+                    <ToggleGroupItem value="30-hours" className="h-10 p-3">
                         30
                     </ToggleGroupItem>
-                    <ToggleGroupItem value="40-hours" size="lg">
+                    <ToggleGroupItem value="40-hours" className="h-10 p-3">
                         40
                     </ToggleGroupItem>
                 </ToggleGroup>
 
                 <Button variant="outline" size="icon-sm" onClick={resetFilters}>
-                    <FunnelX className="stroke-[1.8px]" />
+                    <FunnelX className="" />
+                </Button>
+
+                <Button variant="outline" size="icon-sm" onClick={resetFilters}>
+                    <Star className="" />
+                </Button>
+
+                <Button variant="outline" size="icon-sm" onClick={resetFilters}>
+                    <ChevronsDownUp className="" />
                 </Button>
             </div>
             {/* <DataTable
@@ -221,28 +241,26 @@ export default function Catalog({ internships = mockData }) {
                 <CardHeader>
                     <CardTitle>Альфа-Банк</CardTitle>
                     <CardDescription>Альфа-Будущее</CardDescription>
-                    <CardAction>Card Action</CardAction>
+                    <CardAction></CardAction>
                 </CardHeader>
                 <CardContent>
-                    <div className="flex flex-wrap items-start gap-x-6">
-                        <div className="flex flex-col gap-0.5">
-                            <span className="mono-sm text-secondary">
-                                ТРЕБОВАНИЯ
-                            </span>
-                            <span className="sans-md font-normal text-primary">
-                                От 2-го курса
-                            </span>
-                        </div>
+                    <div className="flex flex-col gap-0.5">
+                        <span className="mono-sm text-secondary">
+                            ТРЕБОВАНИЯ
+                        </span>
+                        <span className="sans-md font-normal text-primary">
+                            От 2-го курса
+                        </span>
+                    </div>
 
-                        <div className="flex flex-col gap-0.5">
-                            <span className="mono-sm text-secondary">
-                                ФОРМАТ
-                            </span>
-                            <span className="sans-md font-normal text-primary">
-                                Офис / Онлайн / Гибрид
-                            </span>
-                        </div>
+                    <div className="flex flex-col gap-0.5">
+                        <span className="mono-sm text-secondary">ФОРМАТ</span>
+                        <span className="sans-md font-normal text-primary">
+                            Офис / Онлайн / Гибрид
+                        </span>
+                    </div>
 
+                    <div className="grid grid-cols-[auto_auto] justify-start gap-3">
                         <div className="flex flex-col gap-0.5">
                             <span className="mono-sm text-secondary">
                                 ОТКРЫТИЕ
@@ -276,48 +294,56 @@ export default function Catalog({ internships = mockData }) {
                                 12-24 месяцев
                             </span>
                         </div>
+                    </div>
 
-                        <div className="flex flex-col gap-0.5">
-                            <span className="mono-sm text-secondary">
-                                ПРОЦЕСС ПОДАЧИ
-                            </span>
-                            <div className="flex items-center gap-0.5">
-                                {stages.map((stage, index) => (
-                                    <React.Fragment key={stage}>
-                                        <span
-                                            tabIndex={0}
-                                            className="sans-sm cursor-pointer rounded-sm border bg-background px-0.5 py-0.5 text-primary transition-colors hover:border-primary"
-                                        >
-                                            {stage}
-                                        </span>
-                                        {index < stages.length - 1 && (
-                                            <ChevronRight className="size-3.5 text-secondary" />
-                                        )}
-                                    </React.Fragment>
-                                ))}
-                            </div>
+                    <div className="flex flex-col gap-0.5">
+                        <span className="mono-sm text-secondary">
+                            ПРОЦЕСС ПОДАЧИ
+                        </span>
+                        <div className="flex items-center gap-0.5">
+                            {stages.map((stage, index) => (
+                                <React.Fragment key={stage}>
+                                    <span
+                                        tabIndex={0}
+                                        className="sans-sm cursor-pointer rounded-sm border bg-foreground px-0.5 py-0.5 text-primary transition-colors hover:border-primary"
+                                    >
+                                        {stage}
+                                    </span>
+                                    {index < stages.length - 1 && (
+                                        <ChevronRight className="size-3.5  text-secondary" />
+                                    )}
+                                </React.Fragment>
+                            ))}
                         </div>
+                    </div>
 
-                        <div className="flex flex-col gap-0.5">
-                            <span className="mono-sm text-secondary">
-                                УСЛОВИЯ
-                            </span>
-                            <div className="flex items-center gap-2.5 text-primary pt-0.5">
-                                <span className="sans-sm cursor-pointer rounded-sm border bg-background px-0.5 py-0.5 transition-colors hover:border-primary">
-                                    <RussianRuble className="size-4 stroke-[1.8px]" />
+                    <div className="flex flex-col gap-1.5">
+                        <span className="mono-sm text-secondary">УСЛОВИЯ</span>
+                        <div className="flex flex-col gap-1.5">
+                            <div className="flex items-center gap-1.5">
+                                <CircleCheck className="size-4 shrink-0 text-emerald-700 " />
+                                <span className="sans-md text-primary">
+                                    Зарплата
                                 </span>
+                            </div>
 
-                                <span className="sans-sm cursor-pointer rounded-sm border bg-background px-0.5 py-0.5 transition-colors hover:border-primary">
-                                    <FileText className="size-4 stroke-[1.8px]" />
+                            <div className="flex items-center gap-1.5">
+                                <CircleCheck className="size-4 shrink-0 text-emerald-700 " />
+                                <span className="sans-smdtext-primary">
+                                    Резюме
                                 </span>
+                            </div>
 
-                                <span className="sans-sm cursor-pointer rounded-sm border bg-background px-0.5 py-0.5 transition-colors hover:border-primary">
-                                    <MailOpen className="size-4 stroke-[1.8px]" />
+                            <div className="flex items-center gap-1.5">
+                                <CircleCheck className="size-4 shrink-0 text-emerald-700 " />
+                                <span className="sans-md text-primary">
+                                    Сопроводительное письмо
                                 </span>
                             </div>
                         </div>
                     </div>
                 </CardContent>
+                <CardFooter>Footer</CardFooter>
             </Card>
         </div>
     );

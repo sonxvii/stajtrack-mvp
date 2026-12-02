@@ -17,7 +17,7 @@ const buttonVariants = cva(
                 "bg-transparent border-0 text-secondary hover:text-primary hover:bg-foreground active:bg-primary/4"
             },
             size: {
-                xs: "mono-sm gap-[4px] px-[12px] py-[6px] text-sm has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
+                xs: "mono-sm gap-[4px] px-[12px] py-[6px] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
                 sm: "mono-md gap-[6px] px-[14px] py-[7px] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
                 lg: "mono-lg gap-[8px] px-[16px] py-[9px] has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4.5",
                 icon: "size-4",

@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 
 import { Star, ChevronRight, Search, FunnelX, CircleCheck } from "lucide-react";
@@ -88,9 +89,96 @@ const mockData = [
     },
 ];
 
+// Получение названий из связей Laravel
+const getRelationNames = (value) => {
+    if (!value) return [];
+
+    const items = Array.isArray(value) ? value : [value];
+
+    return items
+        .map((item) =>
+            typeof item === "object"
+                ? item?.name ?? item?.title
+                : item
+        )
+        .filter(Boolean);
+};
+
+// Приведение данных стажировки к единому формату
+const normalizeInternship = (item) => {
+    const condition = item.condition ?? item.conditions ?? {};
+
+    const formats = getRelationNames(item.formats ?? item.format);
+    const directions = getRelationNames(item.directions);
+
+    const stages = getRelationNames(item.stages);
+
+    const hoursMin = item.hours_min;
+    const hoursMax = item.hours_max;
+
+    let hours = item.hours ?? "";
+
+    if (!hours && hoursMin != null && hoursMax != null) {
+        hours =
+            hoursMin === hoursMax
+                ? String(hoursMin)
+                : `${hoursMin}–${hoursMax}`;
+    } else if (!hours && hoursMin != null) {
+        hours = String(hoursMin);
+    } else if (!hours && hoursMax != null) {
+        hours = String(hoursMax);
+    }
+
+    return {
+        ...item,
+
+        company:
+            typeof item.company === "object"
+                ? item.company
+                : item.company,
+
+        name: item.name ?? item.title,
+
+        formats: Array.isArray(item.formats)
+            ? item.formats
+            : formats.map((name) => ({ name })),
+
+        format: formats.join(" / "),
+
+        directions_list: directions,
+
+        stages_list:
+            Array.isArray(item.stages_list)
+                ? item.stages_list
+                : stages,
+
+        hours,
+
+        hours_min: hoursMin,
+        hours_max: hoursMax,
+
+        opens: item.opens ?? item.opens_at,
+        closes: item.closes ?? item.closes_at,
+
+        salary:
+            condition.is_paid === true ||
+            condition.is_paid === 1,
+
+        resume:
+            condition.resume_required === true ||
+            condition.resume_required === 1,
+
+        cover_letter:
+            condition.cover_letter_required === true ||
+            condition.cover_letter_required === 1,
+    };
+};
+
 export default function Catalog({ internships, positions }) {
     const availablePositions =
-        positions && positions.length > 0 ? positions : defaultPositions;
+        positions && positions.length > 0
+            ? getRelationNames(positions)
+            : defaultPositions;
 
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedFormats, setSelectedFormats] = useState([]);
@@ -99,12 +187,14 @@ export default function Catalog({ internships, positions }) {
     const [onlyFavorites, setOnlyFavorites] = useState(false);
 
     const [data, setData] = useState(
-        Array.isArray(internships) ? internships : mockData,
+        (Array.isArray(internships) ? internships : mockData).map(
+            normalizeInternship
+        ),
     );
 
     useEffect(() => {
         if (Array.isArray(internships)) {
-            setData(internships);
+            setData(internships.map(normalizeInternship));
         }
     }, [internships]);
 
@@ -133,35 +223,66 @@ export default function Catalog({ internships, positions }) {
             typeof item.company === "object"
                 ? item.company?.name
                 : item.company;
+
         const titleText = item.name ?? item.title;
 
+        const query = searchQuery.trim().toLowerCase();
+
         const matchesSearch =
-            !searchQuery.trim() ||
-            titleText?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            companyName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            item.requirements
-                ?.toLowerCase()
-                .includes(searchQuery.toLowerCase());
+            !query ||
+            titleText?.toLowerCase().includes(query) ||
+            companyName?.toLowerCase().includes(query) ||
+            item.requirements?.toLowerCase().includes(query);
 
         const matchesPosition =
             selectedPositions.length === 0 ||
             selectedPositions.some((pos) =>
-                item.directions_list?.includes(pos),
+                item.directions_list?.some(
+                    (direction) =>
+                        direction.toLowerCase() === pos.toLowerCase()
+                )
             );
 
         const matchesFormat =
             selectedFormats.length === 0 ||
             selectedFormats.some((fmt) =>
-                item.format?.toLowerCase().includes(fmt.toLowerCase()),
+                item.formats?.some((format) => {
+                    const formatName =
+                        typeof format === "object"
+                            ? format?.name
+                            : format;
+
+                    return (
+                        formatName?.toLowerCase() === fmt.toLowerCase()
+                    );
+                })
             );
 
         const matchesHours =
             selectedHours.length === 0 ||
-            selectedHours.some((h) =>
-                String(item.hours || "").includes(h.replace("-hours", "")),
-            );
+            selectedHours.some((h) => {
+                const selected = Number(h.replace("-hours", ""));
 
-        const matchesFavorite = !onlyFavorites || Boolean(item.notification);
+                if (
+                    item.hours_min != null &&
+                    item.hours_max != null
+                ) {
+                    return (
+                        selected >= Number(item.hours_min) &&
+                        selected <= Number(item.hours_max)
+                    );
+                }
+
+                const numbers =
+                    String(item.hours || "")
+                        .match(/\d+/g)
+                        ?.map(Number) ?? [];
+
+                return numbers.includes(selected);
+            });
+
+        const matchesFavorite =
+            !onlyFavorites || Boolean(item.notification);
 
         return (
             matchesSearch &&
@@ -324,7 +445,13 @@ export default function Catalog({ internships, positions }) {
                                             : item.company}
                                     </CardTitle>
                                     <CardDescription>
-                                        {item.name ?? item.title}
+                                        <a
+                                            href={item.source_url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            {item.name ?? item.title}
+                                        </a>
                                     </CardDescription>
 
                                     <CardAction>
@@ -363,7 +490,11 @@ export default function Catalog({ internships, positions }) {
                                         <span className="sans-md font-normal text-primary">
                                             {Array.isArray(item.formats)
                                                 ? item.formats
-                                                      .map((f) => f.name)
+                                                      .map((f) =>
+                                                          typeof f === "object"
+                                                              ? f.name
+                                                              : f,
+                                                      )
                                                       .join(" / ") ||
                                                   "Не указан"
                                                 : item.format || "—"}

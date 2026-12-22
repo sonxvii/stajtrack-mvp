@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('conditions', function (Blueprint $table) {
             $table->id();
-            $table->string('salary')->nullable(); // Зарплата (или decimal/integer)
-            $table->boolean('resume_required')->default(true); // Резюме
-            $table->boolean('cover_letter_required')->default(false); // Сопроводительное письмо
+            $table->boolean('is_paid')->nullable();
+            $table->boolean('resume_required')->nullable();
+            $table->boolean('cover_letter_required')->nullable();
             $table->timestamps();
         });
     }

@@ -27,12 +27,14 @@ return new class extends Migration
             // Закрытие
             $table->date('closes_at')->nullable(); 
             // Часы
-            $table->integer('hours')->nullable();
+            $table->unsignedTinyInteger('hours_min')->nullable();
+            $table->unsignedTinyInteger('hours_max')->nullable();
              // Длительность
             $table->string('duration')->nullable();
              // Процесс подачи
             $table->text('application_process')->nullable();
             $table->timestamps();
+            $table->string('source_url')->nullable();
         });
     }
 

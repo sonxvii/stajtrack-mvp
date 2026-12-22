@@ -17,7 +17,8 @@ class Internship extends Model
         'requirements',
         'opens_at',
         'closes_at',
-        'hours',
+        'hours_min',
+        'hours_max',
         'duration',
         'application_process',
     ];

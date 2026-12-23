@@ -9,7 +9,7 @@ class InternshipSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Находим или создаём компанию
+        // создание компании
         DB::table('companies')->updateOrInsert(
             ['name' => 'Название компании'],
             [
@@ -22,7 +22,7 @@ class InternshipSeeder extends Seeder
             ->where('name', 'Название компании')
             ->first();
 
-        // 2. Находим сектор
+        // сектор
         $sector = DB::table('sectors')
             ->where('name', 'Разработка ПО')
             ->first();
@@ -31,7 +31,7 @@ class InternshipSeeder extends Seeder
             throw new \Exception('Сектор «Разработка ПО» не найден. Сначала запусти SectorSeeder.');
         }
 
-        // 3. Находим или создаём условия стажировки
+        // условия
         $conditionData = [
             'is_paid' => null,
             'resume_required' => null,
@@ -50,7 +50,7 @@ class InternshipSeeder extends Seeder
             ->where($conditionData)
             ->first();
 
-        // 4. Создаём или обновляем стажировку
+        // стажировка
         DB::table('internships')->updateOrInsert(
             [
                 'company_id' => $company->id,
@@ -76,7 +76,7 @@ class InternshipSeeder extends Seeder
             ->where('title', 'Название программы стажировки')
             ->first();
 
-        // 5. Привязываем направления
+        // направления
         $directionNames = [
             'Frontend',
             'Backend',
